@@ -50,7 +50,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 figure{margin:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:var(--radius-s)}
-.dark :focus-visible{outline-color:var(--surface-brand)}.dark .app :focus-visible{outline-color:var(--ink)}
+.dark :focus-visible,header :focus-visible{outline-color:var(--surface-brand)}.dark .app :focus-visible{outline-color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--paper);padding:12px}
 
@@ -74,7 +74,8 @@ figure{margin:0}
 .logos{flex:none;display:grid;gap:var(--space-1)}
 
 /* Header */
-header{position:sticky;top:0;z-index:5;background:var(--surface-brand);padding:0 var(--edge)}
+/* The green line keeps it apart from the dark section while scrolling */
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-bottom:3px solid var(--surface-band);padding:0 var(--edge)}
 header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--space-2);min-height:64px}
 header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 header a:hover{text-decoration:underline}
