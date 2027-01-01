@@ -29,7 +29,7 @@ for (const width of [1440, 390]) {
   if (width === 1440) {
     const found = await page.evaluate(() => ({
       images: [...document.querySelectorAll('img[src]:not(#zoom img)')].map(i => ({src: i.getAttribute('src'), ok: !!((i.alt || i.closest('.logo')) && i.width && i.getAttribute('width') && i.getAttribute('height'))})),
-      files: [...document.querySelectorAll('link[href],meta[property="og:image"]')].map(e => e.getAttribute('href') ?? e.content),
+      files: [...document.querySelectorAll('link[href],a[download],meta[property="og:image"]')].map(e => e.getAttribute('href') ?? e.content),
       anchors: [...document.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href')).filter(h => !document.getElementById(h.slice(1)))
     }));
     for (const a of found.anchors) problems.push(`Link goes nowhere: ${a}`);
