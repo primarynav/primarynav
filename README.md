@@ -6,6 +6,7 @@ This repository is the only source. Edit the page here, not in a copy.
 
 - `index.html`: the whole page. Colors, type sizes, spacing, corners, shadows and motion are named at the top of the styles.
 - `img/`: work samples, plus `share.png`, the picture shown when the link is shared.
+- `img/logos/`: company logos, trademarks of their owners. SVGs come from the npm packages @thesvg/icons, slidev-theme-capgemini and @wakeful-cloud/slidev-theme-illinois. PNGs are cropped from the work samples, so they show the logo used at the time.
 - `fonts/`: Hanken Grotesk, under the SIL Open Font License.
 - `404.html`: shown for addresses that don't exist.
 - `.github/check.mjs`: runs on each pull request. It checks links, images, page width and accessibility.
