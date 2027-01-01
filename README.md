@@ -1,5 +1,15 @@
 # James Yu portfolio
 
-A single static page, `index.html`, with no build step. Open it in a browser to preview it.
+A static site with no build step. Open `index.html` in a browser to preview it. Merging to `main` publishes it with GitHub Pages.
+
+This repository is the only source. Edit the page here, not in a copy.
+
+- `index.html`: the whole page. Colors, type sizes, spacing, corners, shadows and motion are named at the top of the styles.
+- `img/`: work samples, plus `share.png`, the picture shown when the link is shared.
+- `fonts/`: Hanken Grotesk, under the SIL Open Font License.
+- `404.html`: shown for addresses that don't exist.
+- `.github/check.mjs`: runs on each pull request. It checks links, images, page width and accessibility.
 
 Colors: Sanzo Wada, *A Dictionary of Color Combinations*, no. 202.
+
+The repository is public, including its history. Clear a work sample for sharing before you add it.
