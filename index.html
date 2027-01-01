@@ -179,7 +179,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #zoom img.tall{width:min(100%,520px)}
 
 /* Contact */
-.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-4);margin:var(--space-3) 0 40px}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin:var(--space-3) 0 40px}
+.mailrow .btn{white-space:nowrap}.mailrow .outline:hover{background:var(--paper)}
 .mail{display:inline-flex;align-items:center;min-height:44px;font-size:clamp(26px,5vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1.1;text-decoration-thickness:2px}
 footer .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-1) var(--space-3);font-weight:500}
 footer .end a{display:inline-flex;align-items:center;min-height:44px}
@@ -398,7 +399,7 @@ footer .end span{align-self:center}
 
 <footer class="band" id="contact"><div class="in">
  <h2>Get in touch</h2>
- <div class="mailrow"><a class="mail" href="mailto:james@primarynav.com">james@primarynav.com</a><button class="btn" id="copy" type="button">Copy email</button><span class="sr" id="copied" role="status"></span></div>
+ <div class="mailrow"><a class="mail" href="mailto:james@primarynav.com">james@primarynav.com</a><button class="btn" id="copy" type="button">Copy email</button><a class="btn outline" href="James-Yu-Resume.pdf" download>Download resume</a><span class="sr" id="copied" role="status"></span></div>
  <div class="end"><a href="https://www.linkedin.com/in/jameshyu">LinkedIn</a><span>James Yu, Chicago area</span></div>
 </div></footer>
 
