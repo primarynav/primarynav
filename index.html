@@ -50,7 +50,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 figure{margin:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:var(--radius-s)}
-.dark :focus-visible,header :focus-visible{outline-color:var(--surface-brand)}.dark .app :focus-visible{outline-color:var(--ink)}
+header :focus-visible{outline-color:var(--surface-brand)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--paper);padding:12px}
 
@@ -59,9 +59,8 @@ figure{margin:0}
 .in{max-width:1240px;margin:auto}
 .brand,footer{background:var(--surface-brand)}
 .band-green{background:var(--surface-band)}
-.dark{background:var(--ink);color:var(--surface-pale)}
 .intro{font-size:var(--text-lead);max-width:34em}
-.note{font-size:var(--text-note);color:var(--ink-soft)}.dark .note{color:var(--surface-brand)}
+.note{font-size:var(--text-note);color:var(--ink-soft)}
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-5);align-items:start}
 
 /* Company logos, in front of the name */
@@ -73,9 +72,18 @@ figure{margin:0}
 .rows>li{align-items:start}
 .logos{flex:none;display:grid;gap:var(--space-1)}
 
+/* Pictograms: slate, with support green and white or pale details. Always beside text that says the same thing. */
+.pic{display:block;flex:none;width:56px;height:56px;fill:currentColor;overflow:visible}
+.ps{fill:var(--support)}.pw{fill:#fff}.pp{fill:var(--surface-brand)}
+.pl{fill:none;stroke-linecap:round;stroke-linejoin:round}.pi{stroke:#fff}.pk{stroke:currentColor}.pg{stroke:var(--support)}.pb{stroke:var(--surface-brand)}
+.acts{display:grid;gap:var(--space-2);margin-top:var(--space-2)}
+.acts li{display:flex;align-items:center;gap:var(--space-2)}.acts .pic{width:40px;height:40px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);margin-top:var(--space-2);font-weight:600;font-size:var(--text-ui);line-height:1.3}
+.tiles .pic{margin-bottom:var(--space-1)}
+
 /* Header */
-/* The green line keeps it apart from the dark section while scrolling */
-header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;border-bottom:3px solid var(--surface-band);padding:0 var(--edge)}
+/* The only slate surface: keep slate off the sections so the header always stands apart */
+header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:0 var(--edge)}
 header .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 var(--space-2);min-height:64px}
 header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 header a:hover{text-decoration:underline}
@@ -108,14 +116,15 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 /* Case studies and their demo cards */
 .where{font-weight:600;margin-bottom:var(--space-2)}
 .case .intro{margin:var(--space-3) 0 var(--space-4)}
-.case dl{display:grid;gap:var(--space-3)}
+.case dl{display:grid;gap:var(--space-4)}
 .case dt{font-weight:700}
 .wins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3) clamp(24px,3vw,48px);margin-top:clamp(40px,5vw,72px);border-top:2px solid;padding-top:var(--space-3)}
+.wins .pic{margin-bottom:var(--space-2)}
 .wins b{display:block;font-size:var(--text-stat);font-weight:600;letter-spacing:-.025em;line-height:1.12;margin-bottom:var(--space-1)}
 .app{background:var(--paper);color:var(--ink);border-radius:var(--radius-l);padding:clamp(18px,2.4vw,32px);box-shadow:var(--shadow-card)}
 .app.pale{background:var(--surface-pale);box-shadow:none}
 .app h3{margin-bottom:var(--space-2)}
-.app+.note{margin-top:var(--space-2)}
+.app+.note{margin-top:var(--space-2)}.note+dl{margin-top:var(--space-4)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--space-1);margin-bottom:var(--space-3)}
 .bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:var(--space-1) 0;font-size:var(--text-ui)}
 .bars i{grid-column:1/-1;height:14px;border-radius:var(--radius-s);background:var(--support);transition:width var(--time-base)}
@@ -141,8 +150,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 /* Leadership */
 .team{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--space-4);max-width:312px}
 .team svg{width:42px;height:54px;overflow:visible;cursor:pointer}
-.split ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) clamp(24px,3vw,48px)}
-.split li p{margin-top:var(--space-1)}
+#leadership ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) clamp(24px,3vw,48px)}
+#leadership li>.pic{width:64px;height:64px;margin-bottom:var(--space-2)}#leadership li p{margin-top:var(--space-1)}
 
 /* Work samples */
 .shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--radius-m)}
@@ -191,8 +200,9 @@ footer .end span{align-self:center}
  .rows>li{grid-template-columns:minmax(0,1fr) 104px}.rows>li>*{grid-column:1}.rows>li svg{grid-column:2;grid-row:1/4;width:104px;height:72px}
 }
 @media(max-width:560px){
- .wins,.picker,.split ul{grid-template-columns:minmax(0,1fr)}
+ .wins,.picker,#leadership ul{grid-template-columns:minmax(0,1fr)}
  header .x{display:none}
+ .wins p,#leadership li{position:relative;min-height:56px;padding-left:76px}.wins .pic,#leadership li>.pic{position:absolute;left:0;top:0;width:56px;height:56px;margin:0}
  .duo{padding-right:0;padding-bottom:22%}.duo .phone{width:36%;bottom:0;right:4%}
 }
 
@@ -211,7 +221,7 @@ footer .end span{align-self:center}
  .btn:active{transform:scale(.94)}.picker button:active{transform:scale(.97)}
  .go .bars i{animation:grow var(--time-slow) var(--ease-bounce) backwards;transform-origin:0 50%}
  .go .bars li:nth-child(2) i{animation-delay:.08s}.go .bars li:nth-child(3) i{animation-delay:.16s}.go .bars li:nth-child(4) i{animation-delay:.24s}.go .bars li:nth-child(5) i{animation-delay:.32s}
- .wins.go b{animation:up var(--time-slow) var(--ease-bounce) backwards}.wins.go p:nth-child(2) b{animation-delay:.12s}.wins.go p:nth-child(3) b{animation-delay:.24s}
+ .wins.go b{animation:up var(--time-slow) var(--ease-bounce) backwards}.wins.go .pic{animation:pop var(--time-slow) var(--ease-bounce) backwards;transform-origin:50% 100%}.wins.go p:nth-child(2)>*{animation-delay:.12s}.wins.go p:nth-child(3)>*{animation-delay:.24s}
  .go .drop{animation:drop var(--time-slow) var(--ease-bounce) backwards;animation-delay:calc(.25s + var(--i)*90ms)}
  .go .roll{animation:roll 1.1s var(--ease-smooth) backwards .2s}
  .go .pop{animation:pop var(--time-slow) var(--ease-bounce) backwards;animation-delay:calc(.25s + var(--i)*.22s);transform-origin:50% 100%}
@@ -237,18 +247,40 @@ footer .end span{align-self:center}
 <header><div class="in"><a class="me" href="#top">James Yu</a>
 <nav aria-label="Main"><a class="x" href="#work">Work</a><a href="#leadership">Leadership</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></div></header>
 
+<!-- Pictograms, drawn for this site. Same solid shapes as the speech bubble. Use: <svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-flag"/></svg> -->
+<svg id="pics" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="p-flag" viewBox="0 0 48 48"><path d="M12 6h28l-7 10 7 10H12z" class="ps"/><path class="pl pk" stroke-width="5" d="M11 4v40"/><path class="pl pk" stroke-width="5" d="M5 44h14"/></symbol>
+ <symbol id="p-yes" viewBox="0 0 48 48"><path d="M9 4h30a7 7 0 0 1 7 7v17a7 7 0 0 1-7 7H21L10 45V35H9a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7z"/><path class="pl pi" stroke-width="5" d="M14 20l7 7 13-14"/></symbol>
+ <symbol id="p-research" viewBox="0 0 48 48"><g transform="translate(3 2) scale(0.72)"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g><circle cx="31" cy="29" r="11" class="pw"/><circle cx="31" cy="29" r="9" class="pl pg" stroke-width="5"/><path class="pl pg" stroke-width="6" d="M38 36l7 8"/></symbol>
+ <symbol id="p-workshop" viewBox="0 0 48 48"><rect x="3" y="4" width="19" height="19" rx="3"/><rect x="26" y="4" width="19" height="19" rx="3" class="ps"/><rect x="3" y="27" width="19" height="19" rx="3" class="ps"/><path d="M25 46l2-8 13-13 6 6-13 13z"/><path class="pl pi" stroke-width="2.5" d="M8 11h9M8 16h5"/></symbol>
+ <symbol id="p-board" viewBox="0 0 48 48"><rect x="2" y="5" width="44" height="38" rx="6"/><rect class="pw" x="8" y="17" width="13" height="20" rx="2"/><rect class="pw" x="25" y="17" width="15" height="8" rx="2"/><rect class="pp" x="25" y="29" width="15" height="8" rx="2"/><circle class="pw" cx="10" cy="11" r="2"/><circle class="pw" cx="16" cy="11" r="2"/></symbol>
+ <symbol id="p-chart" viewBox="0 0 48 48"><rect x="4" y="25" width="11" height="17" rx="2" class="ps"/><rect x="19" y="6" width="11" height="36" rx="2"/><rect x="34" y="17" width="11" height="25" rx="2" class="ps"/></symbol>
+ <symbol id="p-filter" viewBox="0 0 48 48"><path class="pl pg" stroke-width="4" d="M4 11h40M4 24h40M4 37h40"/><circle cx="31" cy="11" r="7"/><circle cx="15" cy="24" r="7"/><circle cx="35" cy="37" r="7"/></symbol>
+ <symbol id="p-award" viewBox="0 0 48 48"><path d="M14 26l-6 18 9-3 5 6 4-16zM34 26l6 18-9-3-5 6-4-16z" class="ps"/><circle cx="24" cy="18" r="16"/><path class="pw" d="M24 8l3 6.300 6.800.9-5 4.700 1.300 6.800L24 23.400l-6.100 3.300 1.300-6.800-5-4.700 6.800-.9z"/></symbol>
+ <symbol id="p-people" viewBox="0 0 48 48"><g transform="translate(0 17) scale(0.5)" class="ps"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g><g transform="translate(30 17) scale(0.5)" class="ps"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g><g transform="translate(10.5 5) scale(0.76)"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g></symbol>
+ <symbol id="p-money" viewBox="0 0 48 48"><ellipse cx="17" cy="38" rx="14" ry="6"/><path d="M3 30v8h28v-8z"/><ellipse cx="17" cy="30" rx="14" ry="6" class="ps"/><path d="M3 21v9a14 6 0 0 0 28 0v-9z" class="ps"/><path d="M3 13v8a14 6 0 0 0 28 0v-8z"/><ellipse cx="17" cy="13" rx="14" ry="6" class="pp"/><path class="pl pk" stroke-width="4.5" d="M39 42V22M32.500 27l6.500-7 6.500 7"/></symbol>
+ <symbol id="p-risk" viewBox="0 0 48 48"><g transform="translate(2 3) scale(0.8)"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g><path class="pw" d="M34 18 20.500 45H48z"/><path class="ps" d="M34 22.500 23.500 43.500h21z"/><path class="pl pi" stroke-width="3" d="M34 31v5"/><circle class="pw" cx="34" cy="39.800" r="1.700"/></symbol>
+ <symbol id="p-gauge" viewBox="0 0 48 48"><path d="M2 32a22 22 0 0 1 44 0v4a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z"/><path class="pp" d="M9 31a15 15 0 0 1 30 0z"/><path class="pl pk" stroke-width="4" d="M24 31l8-10"/><circle cx="24" cy="31" r="4.500"/></symbol>
+ <symbol id="p-tested" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="39" rx="5"/><rect x="16" y="2" width="16" height="10" rx="3" class="ps"/><path class="pl pi" stroke-width="5" d="M15 28l6 6 12-13"/></symbol>
+ <symbol id="p-why" viewBox="0 0 48 48"><path d="M9 4h30a7 7 0 0 1 7 7v17a7 7 0 0 1-7 7H21L10 45V35H9a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7z"/><path class="pl pi" stroke-width="4" d="M11 13h26"/><path class="pl pb" stroke-width="4" d="M11 20h17M11 27h9"/></symbol>
+ <symbol id="p-up" viewBox="0 0 48 48"><rect x="3" y="32" width="11" height="12" rx="2" class="ps"/><rect x="18" y="24" width="11" height="20" rx="2" class="ps"/><rect x="33" y="16" width="11" height="28" rx="2"/><path class="pl pk" stroke-width="4.5" d="M5 22 24 7M15 5l10 1-2 10"/></symbol>
+ <symbol id="p-less" viewBox="0 0 48 48"><path d="M5 6a4 4 0 0 1 4-4h16l10 10v30a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path class="pp" d="M25 2v10h10z"/><path class="pl pi" stroke-width="3.5" d="M12 20h12M12 28h8"/><circle class="pw" cx="35" cy="34" r="13"/><circle class="ps" cx="35" cy="34" r="11"/><path class="pl pi" stroke-width="3.5" d="M35 28v11M30 35l5 5 5-5"/></symbol>
+ <symbol id="p-coach" viewBox="0 0 48 48"><g transform="translate(0 17) scale(0.62)"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g><g transform="translate(29 24) scale(0.48)" class="ps"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g><path d="M25 2h16a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-8l-7 5v-5h-1a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"/><circle class="pw" cx="28" cy="10" r="2"/><circle class="pw" cx="33" cy="10" r="2"/><circle class="pw" cx="38" cy="10" r="2"/></symbol>
+ <symbol id="p-ops" viewBox="0 0 48 48"><g><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(0 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(45 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(90 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(135 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(180 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(225 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(270 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(315 24 24)"/><circle cx="24" cy="24" r="16"/></g><circle class="pw" cx="24" cy="24" r="8"/><circle class="ps" cx="24" cy="24" r="4.500"/></symbol>
+</svg>
+
 <main id="top">
 <section class="band brand hero"><div class="in">
  <div>
   <h1>I lead design teams that turn complex AI into tools people use.</h1>
-  <p class="intro">I’m a Director of Product Design at CVS Health, where I lead 17 people in design and research. Two AI tools my team redesigned won industry awards in 2026.</p>
+  <p class="intro">Director of Product Design at CVS Health, leading 17 people. Two AI tools my team redesigned won 2026 industry awards.</p>
   <a class="btn" href="#work">See the work</a>
  </div>
  <figure>
   <h2>Sorting customer calls by reason</h2>
   <canvas id="calls" role="img" aria-label="Illustration: a jumble of speech bubbles sorts into five rows by reason for calling. Refill status is the longest row."></canvas>
   <div class="sort"><label for="mix">Unsorted</label><input id="mix" type="range" min="0" max="100" value="100" aria-label="Sort from Unsorted to By reason" aria-valuetext="Fully sorted"><span>By reason</span></div>
-  <figcaption class="note">Drag the slider to sort calls by reason. Sample data.</figcaption>
+  <figcaption class="note">Drag to sort. Sample data.</figcaption>
  </figure>
 </div></section>
 
@@ -257,10 +289,9 @@ footer .end span{align-self:center}
   <div>
    <p class="where">CVS Health, call and chat analytics</p>
    <h2>Helping teams see why people call</h2>
-   <p class="intro">An AI platform was already reading calls and chats from members and providers. Few people used it, because the charts were confusing and the steps were complicated.</p>
+   <p class="intro">An AI platform was reading calls and chats, but confusing charts and steps kept people away.</p>
    <dl>
-    <div><dt>My part</dt><dd>I set the strategy, directed the design team and got executives on board. I made sure designers had access to users, so they could run research and back the redesign with evidence from usability testing.</dd></div>
-    <div><dt>What the team changed</dt><dd>New dashboards, clearer charts and simpler filters, so business teams could find the main reasons for calls and the ones that could be avoided.</dd></div>
+    <div><dt>My part</dt><dd><ul class="acts"><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-flag"/></svg><span>Set the strategy and directed the design team</span></li><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-yes"/></svg><span>Got executives on board</span></li><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-research"/></svg><span>Gave designers access to users, so usability testing backed the redesign</span></li></ul></dd></div>
    </dl>
   </div>
   <div>
@@ -268,60 +299,65 @@ footer .end span{align-self:center}
     <div class="chips" id="who" role="group" aria-label="Filter by who called"></div>
     <ol class="bars" id="bars"></ol>
     <p class="next" id="next" aria-live="polite"></p></div>
-   <p class="note">A simplified sketch with sample data, not the actual product. Try the filters.</p>
+   <p class="note">Simplified sketch with sample data, not the actual product.</p>
+   <dl>
+    <div><dt>What the team changed</dt><dd><ul class="tiles"><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-board"/></svg><span>New dashboards</span></li><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-chart"/></svg><span>Clearer charts</span></li><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-filter"/></svg><span>Simpler filters</span></li></ul></dd></div>
+   </dl>
   </div>
  </div>
  <div class="wins">
-  <p><b>Gold, 2026</b>Global AI Awards, AI in Data &amp; Analytics.</p>
-  <p><b>Several hundred users</b>Up from a few dozen before the redesign.</p>
-  <p><b>Tens of millions of dollars</b>Reported 2025 savings from a wider effort to cut unnecessary calls. This tool supports that work.</p>
+  <p><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-award"/></svg><b>Gold, 2026</b>Global AI Awards, AI in Data &amp; Analytics</p>
+  <p><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-people"/></svg><b>Several hundred users</b>Up from a few dozen</p>
+  <p><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-money"/></svg><b>Tens of millions of dollars</b>Reported 2025 savings from a wider effort this tool supports</p>
  </div>
 </div></section>
 
-<section class="band dark"><div class="in">
+<section class="band brand" id="monitoring"><div class="in">
  <div class="split case">
   <div>
    <p class="where">CVS Health, member experience monitoring</p>
    <h2>Spotting a bad experience before it happens</h2>
-   <p class="intro">This tool predicts which members are at risk of a poor experience. Teams had static reports, unclear metrics and a lot of manual work to get an answer.</p>
+   <p class="intro">This tool predicts which members are at risk. Teams had relied on static reports and manual work.</p>
    <dl>
-    <div><dt>My part</dt><dd>I held a design thinking workshop where users helped design their ideal experience. I also set the strategy, led the design team through the redesign and won executive support.</dd></div>
-    <div><dt>What the team changed</dt><dd>Dashboards that show who is at risk, why, and who to help first. The team rewrote the metric definitions and tested each round with users.</dd></div>
-    <div><dt>Explaining the AI</dt><dd>Each risk level comes with the reasons behind it, so leaders can act right away to fix the problem.</dd></div>
+    <div><dt>My part</dt><dd><ul class="acts"><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-workshop"/></svg><span>Held a design thinking workshop where users helped design their ideal experience</span></li><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-flag"/></svg><span>Set the strategy and led the design team</span></li><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-yes"/></svg><span>Won executive support</span></li></ul></dd></div>
    </dl>
   </div>
   <div>
    <div class="app"><h3>Who needs help first</h3>
     <div class="picker"><div id="mem" role="group" aria-label="Choose a member"></div><div aria-live="polite"><ol class="bars" id="why"></ol><p class="next" id="act"></p></div></div></div>
-   <p class="note">A simplified sketch with made-up members, not the actual product. Choose a member to see why.</p>
+   <p class="note">Simplified sketch with made-up members, not the actual product.</p>
+   <dl>
+    <div><dt>What the team changed</dt><dd><ul class="tiles"><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-risk"/></svg><span>Shows who to help first</span></li><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-gauge"/></svg><span>Clearer metrics</span></li><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-tested"/></svg><span>Tested with users each round</span></li></ul></dd></div>
+    <div><dt>Explaining the AI</dt><dd><ul class="acts"><li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-why"/></svg><span>Each risk level shows its reasons, so leaders can act right away</span></li></ul></dd></div>
+   </dl>
   </div>
  </div>
  <div class="wins">
-  <p><b>Gold, 2026</b>US Customer Experience Awards, Best Measurement in CX.</p>
-  <p><b>Usability up over a quarter</b>Comparing test scores before and after the redesign.</p>
-  <p><b>Over a third less manual reporting</b>Measured as a share of team time.</p>
+  <p><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-award"/></svg><b>Gold, 2026</b>US Customer Experience Awards, Best Measurement in CX</p>
+  <p><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-up"/></svg><b>Usability up over a quarter</b>Test scores before and after the redesign</p>
+  <p><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-less"/></svg><b>Over a third less manual reporting</b>As a share of team time</p>
  </div>
 </div></section>
 
 <section class="band" id="systems"><div class="in">
  <h2>Keeping products consistent</h2>
- <p class="intro">A design system gives every team the same parts and rules, so products look and work alike.</p>
+ <p class="intro">Shared parts and rules, so products look and work alike.</p>
  <div class="systems">
   <figure><div class="pair"><button class="shot" type="button" data-name="CVS Health design system"><img src="img/cvs-kit.webp" width="1900" height="959" loading="lazy" alt="Design kit with buttons, colors and form controls"></button>
    <button class="shot" type="button" data-name="CVS Health design system"><img src="img/cvs-library.webp" width="1280" height="1240" loading="lazy" alt="Component library page on when and how to use alert banners"></button></div>
-   <figcaption><h3>CVS Health design system</h3><p>Shared buttons, colors and forms, with guidance on when to use them. I helped manage the design systems and design kits, based on Google Material and Angular.</p></figcaption></figure>
+   <figcaption><h3>CVS Health design system</h3><p>I helped manage the design systems and kits, based on Google Material and Angular.</p></figcaption></figure>
   <figure><button class="shot" type="button" data-name="Oracle style guide"><img src="img/oracle-style.webp" width="1437" height="1103" loading="lazy" alt="Style guide page with colors, fonts and headings"></button>
-   <figcaption><h3 class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle guidelines</h3><p>I created the company’s UX guidelines, patterns and component libraries, to keep desktop and mobile apps consistent.</p></figcaption></figure>
+   <figcaption><h3 class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle guidelines</h3><p>I created the UX guidelines, patterns and component libraries for desktop and mobile.</p></figcaption></figure>
  </div>
 </div></section>
 
 <section class="band band-green" id="leadership"><div class="in split">
  <div><h2>Leading 17 people in design and research</h2><div class="team" id="team" role="img" aria-label="Seventeen figures, one for each person on the team"></div></div>
  <ul>
-  <li><h3>Set the direction</h3><p>I decide with product and engineering what is worth designing, and judge the work by what it does for customers and the business.</p></li>
-  <li><h3>Get executives on board</h3><p>Both AI redesigns needed leadership support, and I made the case for them.</p></li>
-  <li><h3>Coach designers</h3><p>I lead 17 people today. Before this role I managed and coached 10 designers in an organization of more than 60.</p></li>
-  <li><h3>Run design operations</h3><p>I have run recruiting, onboarding and design tools.</p></li>
+  <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-flag"/></svg><h3>Set the direction</h3><p>Choose what is worth designing, and judge it by results for customers and the business.</p></li>
+  <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-yes"/></svg><h3>Get executives on board</h3><p>I made the case for both AI redesigns.</p></li>
+  <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-coach"/></svg><h3>Coach designers</h3><p>17 people today, and 10 designers in my previous role.</p></li>
+  <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-ops"/></svg><h3>Run design operations</h3><p>Recruiting, onboarding and design tools.</p></li>
  </ul>
 </div></section>
 
@@ -340,22 +376,22 @@ footer .end span{align-self:center}
 <section class="band" id="earlier"><div class="in">
  <h2>Earlier product work</h2>
  <ul class="list rows">
-  <li><b>$10 billion</b><h3 class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle, construction payments</h3><p>Transactions handled, by the time I left, by a cloud payment product for web and mobile. I led its UX strategy, roadmap and design, and created the guidelines and component libraries.</p><svg viewBox="0 0 132 92" aria-hidden="true"><rect class="drop" style="--i:0" x="30" y="66" width="22" height="19" rx="3"/><rect class="drop" style="--i:1" x="55" y="66" width="22" height="19" rx="3"/><rect class="drop sup" style="--i:2" x="80" y="66" width="22" height="19" rx="3"/><rect class="drop" style="--i:3" x="30" y="44" width="22" height="19" rx="3"/><rect class="drop sup" style="--i:4" x="55" y="44" width="22" height="19" rx="3"/><rect class="drop" style="--i:5" x="80" y="44" width="22" height="19" rx="3"/><rect class="drop sup" style="--i:6" x="30" y="22" width="22" height="19" rx="3"/><rect class="drop" style="--i:7" x="55" y="22" width="22" height="19" rx="3"/><rect class="drop" style="--i:8" x="80" y="22" width="22" height="19" rx="3"/><path d="M14 88H118" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></li>
-  <li><b>15% higher conversion</b><h3 class="co"><span class="logo" style="background:#2b2b2b"><img src="img/logos/grainger.png" width="238" height="63" alt=""></span>Grainger, e‑commerce</h3><p>After we improved search, browse and cart. I was the user experience architect.</p><svg viewBox="0 0 132 92" aria-hidden="true"><g class="roll"><rect class="drop" style="--i:9" x="46" y="18" width="24" height="24" rx="3"/><rect class="drop sup" style="--i:11" x="73" y="25" width="19" height="17" rx="3"/><path d="M18 20h13l11 42h50l10-34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 42h61" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="78" r="7"/><circle cx="85" cy="78" r="7"/></g><path d="M14 88H118" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></li>
-  <li><b>Store, web and apps</b><h3 class="co"><span class="logo"><img src="img/logos/sears.png" width="140" height="44" alt=""></span>Sears, omnichannel retail</h3><p>I managed the designers behind in-store, web, Android and iOS shopping. Our changes raised revenue and checkout conversion.</p><svg viewBox="0 0 132 92" aria-hidden="true"><g class="pop" style="--i:0"><path d="M6 46h40v42H6z"/><path d="M4 32h44v10a7.3 7.3 0 0 1-14.600 0a7.300 7.300 0 0 1-14.700 0a7.300 7.300 0 0 1-14.700 0z"/><path d="M19 62h14v26H19z" class="pale"/></g><g class="pop" style="--i:1"><rect x="54" y="42" width="44" height="34" rx="4" class="sup"/><path d="M58 50h36v22H58z" fill="#fff"/><path d="M70 76h12v9h8v3H62v-3h8z"/></g><g class="pop" style="--i:2"><rect x="105" y="48" width="22" height="40" rx="5"/><path d="M108.500 54h15v26h-15z" fill="#fff"/></g></svg></li>
+  <li><b>$10 billion</b><h3 class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle, construction payments</h3><p>Transactions handled by the time I left. I led the UX strategy, roadmap and design.</p><svg viewBox="0 0 132 92" aria-hidden="true"><rect class="drop" style="--i:0" x="30" y="66" width="22" height="19" rx="3"/><rect class="drop" style="--i:1" x="55" y="66" width="22" height="19" rx="3"/><rect class="drop sup" style="--i:2" x="80" y="66" width="22" height="19" rx="3"/><rect class="drop" style="--i:3" x="30" y="44" width="22" height="19" rx="3"/><rect class="drop sup" style="--i:4" x="55" y="44" width="22" height="19" rx="3"/><rect class="drop" style="--i:5" x="80" y="44" width="22" height="19" rx="3"/><rect class="drop sup" style="--i:6" x="30" y="22" width="22" height="19" rx="3"/><rect class="drop" style="--i:7" x="55" y="22" width="22" height="19" rx="3"/><rect class="drop" style="--i:8" x="80" y="22" width="22" height="19" rx="3"/><path d="M14 88H118" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></li>
+  <li><b>15% higher conversion</b><h3 class="co"><span class="logo" style="background:#2b2b2b"><img src="img/logos/grainger.png" width="238" height="63" alt=""></span>Grainger, e‑commerce</h3><p>After we improved search, browse and cart.</p><svg viewBox="0 0 132 92" aria-hidden="true"><g class="roll"><rect class="drop" style="--i:9" x="46" y="18" width="24" height="24" rx="3"/><rect class="drop sup" style="--i:11" x="73" y="25" width="19" height="17" rx="3"/><path d="M18 20h13l11 42h50l10-34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 42h61" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="78" r="7"/><circle cx="85" cy="78" r="7"/></g><path d="M14 88H118" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></li>
+  <li><b>Store, web and apps</b><h3 class="co"><span class="logo"><img src="img/logos/sears.png" width="140" height="44" alt=""></span>Sears, omnichannel retail</h3><p>I managed the designers. Our changes raised revenue and checkout conversion.</p><svg viewBox="0 0 132 92" aria-hidden="true"><g class="pop" style="--i:0"><path d="M6 46h40v42H6z"/><path d="M4 32h44v10a7.3 7.3 0 0 1-14.600 0a7.300 7.300 0 0 1-14.700 0a7.300 7.300 0 0 1-14.700 0z"/><path d="M19 62h14v26H19z" class="pale"/></g><g class="pop" style="--i:1"><rect x="54" y="42" width="44" height="34" rx="4" class="sup"/><path d="M58 50h36v22H58z" fill="#fff"/><path d="M70 76h12v9h8v3H62v-3h8z"/></g><g class="pop" style="--i:2"><rect x="105" y="48" width="22" height="40" rx="5"/><path d="M108.500 54h15v26h-15z" fill="#fff"/></g></svg></li>
  </ul>
 </div></section>
 
 <section class="band brand" id="samples"><div class="in">
  <h2>Selected screens</h2>
- <p class="intro">Select any screen to enlarge it. Screens use sample data, and a few project names were changed.</p>
+ <p class="intro">Select a screen to enlarge it. Sample data, with a few project names changed.</p>
  <figure>
   <div class="duo"><button class="shot" type="button" data-name="Oracle payment dashboard"><img src="img/oracle-payments.webp" width="2000" height="1436" loading="lazy" alt="Payment dashboard with filters, four key totals, a table of payments by project and four charts"></button>
   <button class="shot phone" type="button" data-name="Oracle home page on a phone"><img src="img/oracle-phone.webp" width="800" height="1426" loading="lazy" alt="Phone home page with recently viewed projects above a list of all projects"></button></div>
-  <figcaption><h3 class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle, construction payments</h3><p>A dashboard for tracking payments across building projects, and the home page on a phone.</p></figcaption>
+  <figcaption><h3 class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle, construction payments</h3><p>Tracking payments across building projects.</p></figcaption>
  </figure>
  <figure class="wide"><button class="shot" type="button" data-name="Erie Insurance agent home page"><img src="img/erie-home.webp" width="1307" height="765" loading="lazy" alt="Agent home page with pending tasks, recent customers and news"></button>
-  <figcaption><h3 class="co"><span class="logo"><img src="img/logos/erie.png" width="100" height="73" alt=""></span>Erie Insurance, agent workspace</h3><p>One place for insurance agents to handle policies, customers and tasks, from 2005.</p></figcaption>
+  <figcaption><h3 class="co"><span class="logo"><img src="img/logos/erie.png" width="100" height="73" alt=""></span>Erie Insurance, agent workspace</h3><p>Policies, customers and tasks in one place, 2005.</p></figcaption>
  </figure>
 </div></section>
 
@@ -365,31 +401,31 @@ footer .end span{align-self:center}
  <h2>Work archive, 2000 to 2017</h2>
  <a class="skip" href="#contact">Skip the archive</a>
  <ul class="list sets" id="sets">
-  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle</h3><span>2016 to 2017</span><p>Construction payments on web and tablet, with analytics.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle</h3><span>2016 to 2017</span><p>Construction payments and analytics.</p></div>
    <div class="strip" role="group" aria-label="Oracle samples"><button class="shot" type="button" data-name="Oracle"><img src="img/oracle-overview.webp" width="1800" height="1979" loading="lazy" alt="Portfolio overview dashboard with totals, a project table and eight charts"></button><button class="shot" type="button" data-name="Oracle"><img src="img/oracle-compliance.webp" width="1900" height="988" loading="lazy" alt="Compliance dashboard showing why invoices are on hold and for how long"></button><button class="shot" type="button" data-name="Oracle"><img src="img/oracle-draws.webp" width="1900" height="863" loading="lazy" alt="Draw performance dashboard comparing each step with its target"></button><button class="shot" type="button" data-name="Oracle"><img src="img/oracle-tablet.webp" width="1200" height="1602" loading="lazy" alt="Tablet home page with recent projects above a sortable project list"></button><button class="shot" type="button" data-name="Oracle"><img src="img/oracle-project.webp" width="1368" height="1440" loading="lazy" alt="Project home with payment progress, tasks and each monthly payment request"></button><button class="shot" type="button" data-name="Oracle"><img src="img/oracle-changes.webp" width="1366" height="790" loading="lazy" alt="Change orders table with amounts, status and a contract summary"></button><button class="shot" type="button" data-name="Oracle"><img src="img/oracle-project-analytics.webp" width="1900" height="2440" loading="lazy" alt="Analytics for one project, with subcontractors and nine charts"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo" style="background:#2b2b2b"><img src="img/logos/grainger.png" width="238" height="63" alt=""></span>Grainger</h3><span>2014 to 2015</span><p>Helping people choose between thousands of similar products. We tested three product pages, and the one with customizable columns won.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo" style="background:#2b2b2b"><img src="img/logos/grainger.png" width="238" height="63" alt=""></span>Grainger</h3><span>2014 to 2015</span><p>Choosing between thousands of similar products. Customizable columns won our usability test.</p></div>
    <div class="strip" role="group" aria-label="Grainger samples"><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-problem.webp" width="2210" height="1430" loading="lazy" alt="Slide on three problems with product group pages, with examples of gloves and hinges"></button><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-plan.webp" width="2210" height="1430" loading="lazy" alt="Slide showing a repeating cycle: target an issue, design, test and learn, apply"></button><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-carousel.webp" width="1300" height="1592" loading="lazy" alt="Product page option one: a table with arrows to see more columns"></button><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-columns.webp" width="1300" height="1594" loading="lazy" alt="Product page option two: people choose the table columns, the version that won usability testing"></button><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-filters.webp" width="988" height="1211" loading="lazy" alt="Product page option three: filters on the left, with list and table views"></button><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-journey.webp" width="1600" height="1584" loading="lazy" alt="Customer journey map from aware to buy, with thoughts, feelings and opportunities"></button><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-templates.webp" width="759" height="502" loading="lazy" alt="Guide for choosing a page template by campaign type"></button><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-mobile.webp" width="1900" height="684" loading="lazy" alt="Four mobile wireframes for search results, offers and articles"></button><button class="shot" type="button" data-name="Grainger"><img src="img/grainger-phone.webp" width="1150" height="900" loading="lazy" alt="Two phones: a welcome message on arriving at a branch, then a shopping list"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo" style="background:#01559a"><img src="img/logos/mygofer.png" width="166" height="51" alt=""></span>mygofer, a Sears company</h3><span>2012 to 2013</span><p>Order online, then pick up or get same-day delivery. Store staff handled orders on an iPad app.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo" style="background:#01559a"><img src="img/logos/mygofer.png" width="166" height="51" alt=""></span>mygofer, a Sears company</h3><span>2012 to 2013</span><p>Online orders for pickup or same-day delivery, with an iPad app for staff.</p></div>
    <div class="strip" role="group" aria-label="mygofer, a Sears company samples"><button class="shot" type="button" data-name="mygofer, a Sears company"><img src="img/mygofer-home.webp" width="1600" height="871" loading="lazy" alt="Home page with pickup, same-day delivery and shipping explained at the top"></button><button class="shot" type="button" data-name="mygofer, a Sears company"><img src="img/mygofer-product.webp" width="1300" height="1533" loading="lazy" alt="Product page with price, delivery choices and related items"></button><button class="shot" type="button" data-name="mygofer, a Sears company"><img src="img/mygofer-cart.webp" width="1400" height="1505" loading="lazy" alt="Shopping cart grouped by pickup and same-day delivery, with layout measurements"></button><button class="shot" type="button" data-name="mygofer, a Sears company"><img src="img/mygofer-orders.webp" width="1280" height="1024" loading="lazy" alt="iPad app listing customer orders with their status and actions"></button><button class="shot" type="button" data-name="mygofer, a Sears company"><img src="img/mygofer-order.webp" width="1280" height="1024" loading="lazy" alt="iPad app showing one order, with each item marked as picked up"></button><button class="shot" type="button" data-name="mygofer, a Sears company"><img src="img/mygofer-sitemap.webp" width="1174" height="741" loading="lazy" alt="Site map from the home page to cart, account and help pages"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/sears.png" width="140" height="44" alt=""></span>Sears checkout redesign</h3><span>2010</span><p>Shipping, delivery and store pickup in one checkout, with the order total always beside it.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/sears.png" width="140" height="44" alt=""></span>Sears checkout redesign</h3><span>2010</span><p>Shipping, delivery and pickup in one checkout.</p></div>
    <div class="strip" role="group" aria-label="Sears checkout redesign samples"><button class="shot" type="button" data-name="Sears checkout redesign"><img src="img/sears-checkout.webp" width="1563" height="1916" loading="lazy" alt="Checkout page with address, store pickup choices and an order summary beside them"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logos"><span class="logo" style="background:#3166ff"><img src="img/logos/orbitz.png" width="120" height="36" alt=""></span><span class="logo"><img src="img/logos/travelport.png" width="122" height="22" alt=""></span></span>Orbitz and Travelport</h3><span>2007</span><p>Hotel details and maps, flight booking, trip extras, and the internal tool that managed them.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logos"><span class="logo" style="background:#3166ff"><img src="img/logos/orbitz.png" width="120" height="36" alt=""></span><span class="logo"><img src="img/logos/travelport.png" width="122" height="22" alt=""></span></span>Orbitz and Travelport</h3><span>2007</span><p>Hotels, flights, trip extras and the tool behind them.</p></div>
    <div class="strip" role="group" aria-label="Orbitz and Travelport samples"><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/orbitz-hotel.webp" width="1400" height="1401" loading="lazy" alt="Hotel details window with price, rating, tabs and a virtual tour"></button><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/orbitz-map.webp" width="858" height="533" loading="lazy" alt="Las Vegas hotel prices by neighborhood and star rating, with design notes"></button><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/orbitz-package.webp" width="770" height="789" loading="lazy" alt="Trip page for adding a rental car, with prices by company and car type"></button><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/orbitz-flights.webp" width="760" height="873" loading="lazy" alt="Flight results wireframe with a price grid and flight plus hotel offers"></button><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/orbitz-flight.webp" width="803" height="880" loading="lazy" alt="Flight details wireframe with hotel offers that can be filtered"></button><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/travelport-admin.webp" width="967" height="905" loading="lazy" alt="Internal tool for choosing which trip extras appear with each hotel"></button><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/orbitz-flow.webp" width="1600" height="1043" loading="lazy" alt="Flow diagram of booking a hotel from flight results"></button><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/orbitz-extras.webp" width="1086" height="690" loading="lazy" alt="Process flow for adding and changing trip extras"></button><button class="shot" type="button" data-name="Orbitz and Travelport"><img src="img/travelport-states.webp" width="1600" height="1022" loading="lazy" alt="Internal tool rows shown in each state, with notes"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/erie.png" width="100" height="73" alt=""></span>Erie Insurance</h3><span>2005</span><p>One workspace for insurance agents to handle policies, customers and tasks, starting with an expert review of the tool they had.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/erie.png" width="100" height="73" alt=""></span>Erie Insurance</h3><span>2005</span><p>A workspace for insurance agents, starting with an expert review.</p></div>
    <div class="strip" role="group" aria-label="Erie Insurance samples"><button class="shot" type="button" data-name="Erie Insurance"><img src="img/erie-vehicle.webp" width="1308" height="840" loading="lazy" alt="Vehicle page of an auto policy with a checklist of required steps"></button><button class="shot" type="button" data-name="Erie Insurance"><img src="img/erie-wireframe.webp" width="1600" height="1236" loading="lazy" alt="Wireframe of policy coverages with notes on how the premium updates"></button><button class="shot" type="button" data-name="Erie Insurance"><img src="img/erie-early.webp" width="1700" height="1314" loading="lazy" alt="Early wireframe of the agent home page"></button><button class="shot" type="button" data-name="Erie Insurance"><img src="img/erie-review.webp" width="799" height="705" loading="lazy" alt="Expert review of the earlier tool, scored by category"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/hsbc.svg" width="300" height="153" alt=""></span>HSBC credit cards</h3><span>2004</span><p>Searching a year of card transactions by date, amount or keyword, for Household, which HSBC bought.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/hsbc.svg" width="300" height="153" alt=""></span>HSBC credit cards</h3><span>2004</span><p>Card transaction search for Household, which HSBC bought.</p></div>
    <div class="strip" role="group" aria-label="HSBC credit cards samples"><button class="shot" type="button" data-name="HSBC credit cards"><img src="img/hsbc-flow.webp" width="1600" height="1165" loading="lazy" alt="Flow diagram of the transaction search, from account overview to results"></button><button class="shot" type="button" data-name="HSBC credit cards"><img src="img/hsbc-search.webp" width="1600" height="1188" loading="lazy" alt="Annotated wireframe of transaction search results"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/pfizer.svg" width="300" height="182" alt=""></span>Pfizer</h3><span>2002 to 2003</span><p>A website for the worldwide medical group.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/pfizer.svg" width="300" height="182" alt=""></span>Pfizer</h3><span>2002 to 2003</span><p>Worldwide medical group website.</p></div>
    <div class="strip" role="group" aria-label="Pfizer samples"><button class="shot" type="button" data-name="Pfizer"><img src="img/pfizer-home.webp" width="900" height="820" loading="lazy" alt="Home page with a globe, a world map and two team sections"></button><button class="shot" type="button" data-name="Pfizer"><img src="img/pfizer-page.webp" width="900" height="820" loading="lazy" alt="Inside page with who we are, what we do and product links"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo" style="background:#282828"><img src="img/logos/justlines.png" width="122" height="56" alt=""></span>JustLines</h3><span>2004</span><p>A portfolio website for an exhibit design firm, made with OrangeFuse Multimedia.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo" style="background:#282828"><img src="img/logos/justlines.png" width="122" height="56" alt=""></span>JustLines</h3><span>2004</span><p>Exhibit design website, made with OrangeFuse Multimedia.</p></div>
    <div class="strip" role="group" aria-label="JustLines samples"><button class="shot" type="button" data-name="JustLines"><img src="img/justlines-acura.webp" width="898" height="520" loading="lazy" alt="Website showing an Acura trade show exhibit"></button><button class="shot" type="button" data-name="JustLines"><img src="img/justlines-cat.webp" width="895" height="503" loading="lazy" alt="Website showing a Caterpillar exhibit with a client list beside it"></button></div></li>
-  <li><div class="about"><h3>Trade show exhibits</h3><p>3D exhibit proposals for Dunlop and FONAR.</p></div>
+  <li><div class="about"><h3>Trade show exhibits</h3><p>3D proposals for Dunlop and FONAR.</p></div>
    <div class="strip" role="group" aria-label="Trade show exhibits samples"><button class="shot" type="button" data-name="Trade show exhibits"><img src="img/exhibit-dunlop-day.webp" width="800" height="461" loading="lazy" alt="Dunlop Tires exhibit with red, white and yellow towers"></button><button class="shot" type="button" data-name="Trade show exhibits"><img src="img/exhibit-dunlop-night.webp" width="800" height="600" loading="lazy" alt="Dunlop Tires exhibit seen from the other side, lit at night"></button><button class="shot" type="button" data-name="Trade show exhibits"><img src="img/exhibit-dunlop-cycle.webp" width="800" height="600" loading="lazy" alt="Dunlop motorcycle tire exhibit seen from above"></button><button class="shot" type="button" data-name="Trade show exhibits"><img src="img/exhibit-fonar.webp" width="1600" height="1200" loading="lazy" alt="FONAR two-story exhibit with tall green panels"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/bosch.svg" width="300" height="300" alt=""></span>Bosch</h3><span>2001</span><p>A story about a connected car that gives directions, calls ahead and books its own service.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/bosch.svg" width="300" height="300" alt=""></span>Bosch</h3><span>2001</span><p>Storyboard of a connected car that books its own service.</p></div>
    <div class="strip" role="group" aria-label="Bosch samples"><button class="shot" type="button" data-name="Bosch"><img src="img/bosch-story.webp" width="1800" height="1391" loading="lazy" alt="Storyboard of twelve scenes from a road trip with a connected car"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/diamondcluster.png" width="311" height="87" alt=""></span>DiamondCluster</h3><span>2001</span><p>A newsletter and wall charts that explain mobile technology.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/diamondcluster.png" width="311" height="87" alt=""></span>DiamondCluster</h3><span>2001</span><p>Newsletter and wall charts on mobile technology.</p></div>
    <div class="strip" role="group" aria-label="DiamondCluster samples"><button class="shot" type="button" data-name="DiamondCluster"><img src="img/diamond-viewpoint.webp" width="1300" height="1662" loading="lazy" alt="Viewpoint newsletter cover with the title running up the side"></button><button class="shot" type="button" data-name="DiamondCluster"><img src="img/diamond-marathon.webp" width="1900" height="1053" loading="lazy" alt="Chart of a marathon message service, from runner to phone"></button><button class="shot" type="button" data-name="DiamondCluster"><img src="img/diamond-java.webp" width="1286" height="697" loading="lazy" alt="Chart of a Java mobile project: background, benefits and environment"></button></div></li>
-  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/goldman-sachs.svg" width="300" height="132" alt=""></span>Goldman Sachs</h3><span>2000</span><p>Internal sites where staff found technology help and application details.</p></div>
+  <li><div class="about"><h3 class="co"><span class="logo"><img src="img/logos/goldman-sachs.svg" width="300" height="132" alt=""></span>Goldman Sachs</h3><span>2000</span><p>Internal sites for technology help.</p></div>
    <div class="strip" role="group" aria-label="Goldman Sachs samples"><button class="shot" type="button" data-name="Goldman Sachs"><img src="img/goldman-home.webp" width="995" height="722" loading="lazy" alt="Knowledge site home page with products, services and news"></button><button class="shot" type="button" data-name="Goldman Sachs"><img src="img/goldman-app.webp" width="995" height="1080" loading="lazy" alt="Application record page with support contacts and infrastructure"></button></div></li>
  </ul>
  <button class="btn more" id="older" type="button" aria-expanded="false" aria-controls="sets" hidden>Show all earlier work</button>
@@ -463,9 +499,9 @@ const pick=(box,names,show,cls='')=>{box.innerHTML=names.map(n=>`<button class="
   const b=[...box.children],go=i=>{b.forEach((e,j)=>e.setAttribute('aria-pressed',i===j));show(i)};b.forEach((e,i)=>e.onclick=()=>go(i));go(0)};
 
 const calls=[
- [[['Refill status',34],['Claim questions',26],['Coverage',19],['Billing',13],['ID cards',8]],'Most refill calls ask one thing: is it ready? A text update could answer that.'],
- [[['Refill status',41],['Coverage',23],['Claim questions',17],['Billing',11],['ID cards',8]],'Members mostly want to know if a refill is ready. A text update could answer that.'],
- [[['Claim questions',46],['Coverage',27],['Billing',16],['Refill status',11]],'Providers mostly check on claims. Showing claim status online could save the call.']];
+ [[['Refill status',34],['Claim questions',26],['Coverage',19],['Billing',13],['ID cards',8]],'A text update could answer most refill calls.'],
+ [[['Refill status',41],['Coverage',23],['Claim questions',17],['Billing',11],['ID cards',8]],'Is my refill ready? A text update could say so.'],
+ [[['Claim questions',46],['Coverage',27],['Billing',16],['Refill status',11]],'Showing claim status online could save these calls.']];
 pick($('who'),['Everyone','Members','Providers'],i=>{bars($('bars'),calls[i][0]);$('next').textContent=calls[i][1]},'btn small outline');
 
 const mem=[
@@ -522,7 +558,7 @@ const burst=(x,y)=>{for(let i=0;i<16;i++){const b=document.createElement('div');
 // The travelling bubble: it rests on each stop and flies to the next as you scroll
 const pal=$('pal'),face=pal.firstElementChild,q=x=>document.querySelector(x),apps=document.querySelectorAll('.app');
 // element, x and y inside it (0 to 1), pixel offset, size, colour
-const stops=[[q('.hero .btn'),1,.5,40,0,44],[apps[0],.9,0,0,-20,44],[apps[1],.1,0,0,-20,44,'var(--surface-brand)'],[team[16],1,.5,31,0,42,'#fff'],[q('.jobs'),.94,0,0,-20,44],[q('.rows'),.93,0,0,-20,44],[q('.duo .shot'),.9,0,0,-20,44],[q('.sets li:nth-child(3) .strip'),.8,0,0,-4,44],[q('#contact h2'),.9,.5,0,0,76]];
+const stops=[[q('.hero .btn'),1,.5,40,0,44],[apps[0],.9,0,0,-20,44],[apps[1],.1,0,0,-20,44],[team[16],1,.5,31,0,42,'#fff'],[q('.jobs'),.94,0,0,-20,44],[q('.rows'),.93,0,0,-20,44],[q('.duo .shot'),.9,0,0,-20,44],[q('.sets li:nth-child(3) .strip'),.8,0,0,-4,44],[q('#contact h2'),.9,.5,0,0,76]];
 const CREW=3,END=stops.length-1;
 let pts=[],pos=null,on=-1,px=0;
 const plan=()=>{const y0=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh,sm=innerWidth<560;let prev=-1;
