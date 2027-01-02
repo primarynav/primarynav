@@ -148,10 +148,12 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .sets>li{grid-template-columns:minmax(0,3fr) minmax(0,9fr);row-gap:var(--space-2);align-items:start}
 
 /* Leadership */
-.team{display:flex;flex-wrap:wrap;gap:10px;margin-top:var(--space-4);max-width:312px}
-.team svg{width:42px;height:54px;overflow:visible;cursor:pointer}
+/* A crowd cut off at both sides, so it never shows a head count */
+.team{margin-top:56px;max-width:340px;overflow-x:clip}
+.team div{display:flex;justify-content:center;gap:4px}.team div+div{margin-top:-20px}
+.team svg{flex:none;width:46px;height:59px;overflow:visible;cursor:pointer;stroke:var(--surface-band);stroke-width:2.5;paint-order:stroke}.team .look{stroke:none}
 #leadership ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4) clamp(24px,3vw,48px)}
-#leadership li>.pic{width:64px;height:64px;margin-bottom:var(--space-2)}#leadership li p{margin-top:var(--space-1)}
+#leadership li>.pic{width:64px;height:64px;margin-bottom:var(--space-2)}#leadership .all{grid-column:1/-1}#leadership li p{margin-top:var(--space-1)}
 
 /* Work samples */
 .shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--radius-m)}
@@ -267,13 +269,14 @@ footer .end span{align-self:center}
  <symbol id="p-less" viewBox="0 0 48 48"><path d="M5 6a4 4 0 0 1 4-4h16l10 10v30a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path class="pp" d="M25 2v10h10z"/><path class="pl pi" stroke-width="3.5" d="M12 20h12M12 28h8"/><circle class="pw" cx="35" cy="34" r="13"/><circle class="ps" cx="35" cy="34" r="11"/><path class="pl pi" stroke-width="3.5" d="M35 28v11M30 35l5 5 5-5"/></symbol>
  <symbol id="p-coach" viewBox="0 0 48 48"><g transform="translate(0 17) scale(0.62)"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g><g transform="translate(29 24) scale(0.48)" class="ps"><circle cx="18" cy="11" r="10"/><path d="M0 46V41a18 17 0 0 1 36 0v5z"/></g><path d="M25 2h16a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-8l-7 5v-5h-1a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z"/><circle class="pw" cx="28" cy="10" r="2"/><circle class="pw" cx="33" cy="10" r="2"/><circle class="pw" cx="38" cy="10" r="2"/></symbol>
  <symbol id="p-ops" viewBox="0 0 48 48"><g><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(0 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(45 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(90 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(135 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(180 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(225 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(270 24 24)"/><rect x="19.500" y="2" width="9" height="12" rx="2.500" transform="rotate(315 24 24)"/><circle cx="24" cy="24" r="16"/></g><circle class="pw" cx="24" cy="24" r="8"/><circle class="ps" cx="24" cy="24" r="4.500"/></symbol>
+ <symbol id="p-ai" viewBox="0 0 48 48"><path d="M9 4h30a7 7 0 0 1 7 7v17a7 7 0 0 1-7 7H21L10 45V35H9a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7z"/><path class="pw" d="M20 8q1.500 10 11.500 11.500Q21.500 21 20 31q-1.500-10-11.500-11.500Q18.500 18 20 8z"/><path class="pp" d="M35 8q.8 5 6 6-5.200 1-6 6-.8-5-6-6 5.200-1 6-6z"/></symbol>
 </svg>
 
 <main id="top">
 <section class="band brand hero"><div class="in">
  <div>
   <h1>I lead design teams that turn complex AI into tools people use.</h1>
-  <p class="intro">Director of Product Design at CVS Health, leading 17 people. Two AI tools my team redesigned won 2026 industry awards.</p>
+  <p class="intro">Director of Product Design at CVS Health, leading a sizable product design and research team. Two AI tools my team redesigned won 2026 industry awards.</p>
   <a class="btn" href="#work">See the work</a>
  </div>
  <figure>
@@ -352,23 +355,25 @@ footer .end span{align-self:center}
 </div></section>
 
 <section class="band band-green" id="leadership"><div class="in split">
- <div><h2>Leading 17 people in design and research</h2><div class="team" id="team" role="img" aria-label="Seventeen figures, one for each person on the team"></div></div>
+ <div><h2>Leading product design and research</h2><div class="team" id="team" role="img" aria-label="Illustration: a crowd of people standing together"></div></div>
  <ul>
   <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-flag"/></svg><h3>Set the direction</h3><p>Choose what is worth designing, and judge it by results for customers and the business.</p></li>
   <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-yes"/></svg><h3>Get executives on board</h3><p>I made the case for both AI redesigns.</p></li>
-  <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-coach"/></svg><h3>Coach designers</h3><p>17 people today, and 10 designers in my previous role.</p></li>
+  <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-coach"/></svg><h3>Coach designers</h3><p>I have managed and coached designers at CVS Health and Sears.</p></li>
   <li><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-ops"/></svg><h3>Run design operations</h3><p>Recruiting, onboarding and design tools.</p></li>
+  <li class="all"><svg class="pic" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-ai"/></svg><h3>Work faster with AI</h3><p>Claude Code and Figma Make sped up every stage of my team’s work. High-fidelity prototyping time fell by more than half.</p></li>
  </ul>
 </div></section>
 
 <section class="band" id="experience"><div class="in">
  <h2>Experience</h2>
  <ol class="list jobs">
-  <li><span>2024 to present</span><strong class="plain">CVS Health</strong><span>Lead Director, UX Product Designer</span></li>
-  <li><span>2018 to 2024</span><strong class="plain">CVS Health</strong><span>Senior Manager, UX Product Designer</span></li>
+  <li><span>2023 to present</span><strong class="plain">CVS Health</strong><span>Lead Director, UX Product Designer</span></li>
+  <li><span>2018 to 2023</span><strong class="plain">CVS Health</strong><span>Senior Manager, UX Product Designer</span></li>
   <li><span>2015 to 2018</span><strong class="co"><span class="logo"><img src="img/logos/oracle.svg" width="300" height="44" alt=""></span>Oracle</strong><span>Principal UX Designer</span></li>
   <li><span>2014 to 2015</span><strong class="co"><span class="logo" style="background:#2b2b2b"><img src="img/logos/grainger.png" width="238" height="63" alt=""></span>W.W. Grainger</strong><span>User Experience Architect</span></li>
-  <li><span>2008 to 2014</span><strong class="co"><span class="logo"><img src="img/logos/sears.png" width="140" height="44" alt=""></span>Sears Holdings</strong><span>User Experience Manager</span></li>
+  <li><span>2011 to 2014</span><strong class="co"><span class="logo"><img src="img/logos/sears.png" width="140" height="44" alt=""></span>Sears Holdings</strong><span>User Experience Manager</span></li>
+  <li><span>2008 to 2011</span><strong class="co"><span class="logo"><img src="img/logos/sears.png" width="140" height="44" alt=""></span>Sears Holdings</strong><span>Senior User Experience Architect</span></li>
   <li><span>Earlier</span><strong><span class="co"><span class="logo" style="background:#3166ff"><img src="img/logos/orbitz.png" width="120" height="36" alt=""></span>Orbitz</span><span class="co"><span class="logo"><img src="img/logos/capgemini.svg" width="300" height="71" alt=""></span>Capgemini</span><span class="co"><span class="logo"><img src="img/logos/pwc.svg" width="300" height="148" alt=""></span>PwC</span></strong><span>Information architecture and user experience design</span></li>
   <li><span>Education</span><strong class="co"><span class="logo"><img src="img/logos/illinois.svg" width="300" height="430" alt=""></span>University of Illinois at Urbana-Champaign</strong><span>B.A. in Fine and Applied Arts, Industrial Design</span></li>
  </ol>
@@ -511,7 +516,7 @@ const mem=[
  ['Member D','Low',[['Missed one message',100]],'No action needed yet.']];
 pick($('mem'),mem.map(m=>`<span>${m[0]}</span><span>${m[1]} risk</span>`),i=>{bars($('why'),mem[i][2]);$('act').textContent=mem[i][3]});
 
-$('team').innerHTML=Array.from({length:17},(_,i)=>`<svg viewBox="0 0 36 46" style="--i:${i}" aria-hidden="true"><circle cx="18" cy="11" r="10" fill="var(--ink)"/><path d="M0 46V41a18 17 0 0 1 36 0v5z" fill="var(--ink)"/><g class="look"><circle cx="14" cy="10" r="1.700" fill="var(--surface-brand)"/><circle cx="22" cy="10" r="1.700" fill="var(--surface-brand)"/></g></svg>`).join('');
+$('team').innerHTML=[['--support',10],['--ink-hover',11],['--ink',10]].map(([c,n])=>`<div>${Array.from({length:n},()=>`<svg viewBox="0 0 36 46" aria-hidden="true" fill="var(${c})"><path d="M0 46V41a18 17 0 0 1 36 0v5z"/><circle cx="18" cy="11" r="10"/><g class="look"><circle cx="14" cy="10" r="1.700" fill="var(--surface-brand)"/><circle cx="22" cy="10" r="1.700" fill="var(--surface-brand)"/></g></svg>`).join('')}</div>`).join('');
 
 // Work samples open larger
 const zoom=$('zoom'),big=zoom.querySelector('img'),shots=[...document.querySelectorAll('.shot')];let cur=0;
@@ -547,7 +552,7 @@ document.querySelectorAll('.app,.wins,.rows li').forEach(e=>enter.observe(e));
 document.querySelectorAll('.rows li').forEach(e=>e.addEventListener('pointerenter',()=>{e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}));
 
 const hop=(e,i=0)=>{e.style.setProperty('--i',i);e.classList.remove('hop');void e.getBoundingClientRect();e.classList.add('hop')};
-const team=[...$('team').children],wave=()=>team.forEach((e,i)=>hop(e,i));
+const team=[...$('team').querySelectorAll('svg')],wave=()=>team.forEach((e,i)=>hop(e,i));
 team.forEach((e,i)=>{e.addEventListener('click',()=>team.forEach((o,j)=>hop(o,Math.abs(i-j))));e.addEventListener('pointerenter',()=>hop(e))});
 
 const burst=(x,y)=>{for(let i=0;i<16;i++){const b=document.createElement('div');b.className='bit';
@@ -558,7 +563,7 @@ const burst=(x,y)=>{for(let i=0;i<16;i++){const b=document.createElement('div');
 // The travelling bubble: it rests on each stop and flies to the next as you scroll
 const pal=$('pal'),face=pal.firstElementChild,q=x=>document.querySelector(x),apps=document.querySelectorAll('.app');
 // element, x and y inside it (0 to 1), pixel offset, size, colour
-const stops=[[q('.hero .btn'),1,.5,40,0,44],[apps[0],.9,0,0,-20,44],[apps[1],.1,0,0,-20,44],[team[16],1,.5,31,0,42,'#fff'],[q('.jobs'),.94,0,0,-20,44],[q('.rows'),.93,0,0,-20,44],[q('.duo .shot'),.9,0,0,-20,44],[q('.sets li:nth-child(3) .strip'),.8,0,0,-4,44],[q('#contact h2'),.9,.5,0,0,76]];
+const stops=[[q('.hero .btn'),1,.5,40,0,44],[apps[0],.9,0,0,-20,44],[apps[1],.1,0,0,-20,44],[$('team'),.88,0,0,-20,44],[q('.jobs'),.94,0,0,-20,44],[q('.rows'),.93,0,0,-20,44],[q('.duo .shot'),.9,0,0,-20,44],[q('.sets li:nth-child(3) .strip'),.8,0,0,-4,44],[q('#contact h2'),.9,.5,0,0,76]];
 const CREW=3,END=stops.length-1;
 let pts=[],pos=null,on=-1,px=0;
 const plan=()=>{const y0=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh,sm=innerWidth<560;let prev=-1;
